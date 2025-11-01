@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Index Page</title>
+</head>
+<body>
+    <a th:href="@{/new}">Add New Employee</a> <br>
+
+    <table border="1">
+        <tr>
+            <th>EMPNO</th> <TH>ENAME</TH> <TH>SAL</TH> <TH>ACTIONS</TH>
+        </tr>
+        <tr th:each = "e : ${employees}">
+            <td th:text="${e.empno}"></td>
+            <td th:text="${e.ename}"></td>
+            <td th:text="${e.sal}"></td>
+            <td>
+                <a th:href="@{'/edit'(empno=${e.empno})}">Edit</a>  &nbsp; &nbsp; &nbsp;
+                <a th:href="@{'/delete'(empno=${e.empno})}" onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

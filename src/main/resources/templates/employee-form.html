@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Employee</title>
+</head>
+<body>
+   <h2> Add employee </h2>
+   <form th:action="@{/save}" th:object="${employee}" method="post">
+       Empno: <input type="text" th:field="*{empno}"/> <br/>
+       <span th:if="${#fields.hasErrors('empno')}" th:errors="*{empno}"></span><br/>
+
+       Ename: <input type="text" th:field="*{ename}"/> <br/>
+       <span th:if="${#fields.hasErrors('ename')}" th:errors="*{ename}"></span><br/>
+
+       Salary: <input type="number" th:field="*{sal}"/> <br/>
+       <span th:if="${#fields.hasErrors('sal')}" th:errors="*{sal}"></span><br/>
+
+       <button type="submit">Save</button>
+   </form>
+
+</body>
+</html>
